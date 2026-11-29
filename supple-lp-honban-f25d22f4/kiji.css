@@ -336,3 +336,19 @@ img{max-width:100%;display:block}
 /* 11/17 ボタンの金の縁と料金帯の金線をなくす */
 .btn{box-shadow:0 5px 0 #8E0F25!important}
 .strip{border-top:0!important;border-bottom:0!important}
+/* 11/29 NMN・マルチも同じ最初の画面に/本文を減らす */
+.pts{list-style:none;padding:0;margin:0 0 22px}
+.pts li{background:#F6F1E6;border-radius:10px;padding:12px 14px;margin:0 0 8px;font-weight:700;line-height:1.6;text-align:center}
+.pts li small{display:block;font-size:13px;font-weight:400;color:#555}
+.fv2.light{background:#F7F3EA;color:#2A2A2A}
+.fv2.light .brand{color:#555}
+.fv2.light .who,.fv2.light .nm{color:#264D36}
+.fv2.light .gold{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#E0452B;color:#E0452B}
+.fv2.light .per,.fv2.light .terms2,.fv2.light .imgnote2{color:#555}
+.fv2.light .plus{color:#333}
+.fv2.light .plus b{color:#2E7A4C}
+.t-multi .fv2 .u{font-family:"Shippori Mincho B1",serif;font-size:46px}
+.fv2.light .plus{text-shadow:0 0 8px rgba(247,243,234,.95),0 0 2px rgba(247,243,234,.95)}
+.fv2.light .imgnote2{color:#444;background:rgba(255,255,255,.8)}
+.fv2.light .pack2{filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+.t-multi .fv2 .ph2{top:210px;height:430px}
