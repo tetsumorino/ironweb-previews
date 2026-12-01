@@ -6,27 +6,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>トップページ デザイン | ティー・パーツ合同会社様</title>
 <style>
-html,body{margin:0;padding:0;background:#ffffff}
-main{max-width:1440px;margin:0 auto}
-main img{display:block;width:100%;height:auto}
+html,body{margin:0;padding:0;background:#f2f1ef;color:#222;font-family:"Hiragino Sans","Noto Sans JP",sans-serif}
+.switch{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid #ddd}
+.switch a{flex:0 1 200px;text-align:center;padding:10px 0;border:1px solid #036741;border-radius:999px;color:#036741;text-decoration:none;font-size:15px;font-weight:bold}
+.switch a.on{background:#036741;color:#fff}
+section{display:none}
+section.on{display:block}
+#pc .wrap{max-width:1440px;margin:0 auto;background:#fff}
+#sp .wrap{max-width:390px;margin:0 auto;background:#fff}
+section img{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
-<main>
-<img src="img/s01.jpg" alt="トップページ デザイン 1">
-<img src="img/s02.jpg" alt="トップページ デザイン 2">
-<img src="img/s03.jpg" alt="トップページ デザイン 3">
-<img src="img/s04.jpg" alt="トップページ デザイン 4" loading="lazy">
-<img src="img/s05.jpg" alt="トップページ デザイン 5" loading="lazy">
-<img src="img/s06.jpg" alt="トップページ デザイン 6" loading="lazy">
-<img src="img/s07.jpg" alt="トップページ デザイン 7" loading="lazy">
-<img src="img/s08.jpg" alt="トップページ デザイン 8" loading="lazy">
-<img src="img/s09.jpg" alt="トップページ デザイン 9" loading="lazy">
-<img src="img/s10.jpg" alt="トップページ デザイン 10" loading="lazy">
-<img src="img/s11.jpg" alt="トップページ デザイン 11" loading="lazy">
-<img src="img/s12.jpg" alt="トップページ デザイン 12" loading="lazy">
-<img src="img/s13.jpg" alt="トップページ デザイン 13" loading="lazy">
-<img src="img/s14.jpg" alt="トップページ デザイン 14" loading="lazy">
-</main>
+<nav class="switch">
+<a href="#sp" data-t="sp">スマホ版</a>
+<a href="#pc" data-t="pc">パソコン版</a>
+</nav>
+<section id="sp"><div class="wrap">
+<img src="img/sp01.jpg" alt="スマホ版 トップページ 1">
+<img src="img/sp02.jpg" alt="スマホ版 トップページ 2">
+<img src="img/sp03.jpg" alt="スマホ版 トップページ 3" loading="lazy">
+<img src="img/sp04.jpg" alt="スマホ版 トップページ 4" loading="lazy">
+<img src="img/sp05.jpg" alt="スマホ版 トップページ 5" loading="lazy">
+<img src="img/sp06.jpg" alt="スマホ版 トップページ 6" loading="lazy">
+<img src="img/sp07.jpg" alt="スマホ版 トップページ 7" loading="lazy">
+<img src="img/sp08.jpg" alt="スマホ版 トップページ 8" loading="lazy">
+<img src="img/sp09.jpg" alt="スマホ版 トップページ 9" loading="lazy">
+<img src="img/sp10.jpg" alt="スマホ版 トップページ 10" loading="lazy">
+<img src="img/sp11.jpg" alt="スマホ版 トップページ 11" loading="lazy">
+<img src="img/sp12.jpg" alt="スマホ版 トップページ 12" loading="lazy">
+<img src="img/sp13.jpg" alt="スマホ版 トップページ 13" loading="lazy">
+</div></section>
+<section id="pc"><div class="wrap">
+<img src="img/pc1.jpg" alt="パソコン版 トップページ 1">
+<img src="img/pc2.jpg" alt="パソコン版 トップページ 2">
+<img src="img/pc3.jpg" alt="パソコン版 トップページ 3" loading="lazy">
+<img src="img/pc4.jpg" alt="パソコン版 トップページ 4" loading="lazy">
+<img src="img/pc5.jpg" alt="パソコン版 トップページ 5" loading="lazy">
+<img src="img/pc6.jpg" alt="パソコン版 トップページ 6" loading="lazy">
+<img src="img/pc7.jpg" alt="パソコン版 トップページ 7" loading="lazy">
+</div></section>
+<script>
+(function(){
+  function show(t){
+    document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===t)});
+    document.querySelectorAll('.switch a').forEach(function(a){a.classList.toggle('on',a.dataset.t===t)});
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.switch a').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'','#'+a.dataset.t);show(a.dataset.t)});
+  });
+  var h=location.hash.replace('#','');
+  show(h==='pc'||h==='sp'?h:(window.innerWidth<768?'sp':'pc'));
+})();
+</script>
 </body>
 </html>
