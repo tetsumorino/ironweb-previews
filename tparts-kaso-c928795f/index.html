@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下層ページ デザイン | ティー・パーツ合同会社様</title>
+<style>
+html,body{margin:0;padding:0;background:#f2f1ef;color:#222;font-family:"Hiragino Sans","Noto Sans JP",sans-serif}
+.switch{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid #ddd}
+.switch a{flex:0 1 auto;text-align:center;padding:9px 16px;border:1px solid #036741;border-radius:999px;color:#036741;text-decoration:none;font-size:14px;font-weight:bold}
+.switch a.on{background:#036741;color:#fff}
+.note{max-width:1440px;margin:0 auto;padding:10px 16px;font-size:13px;color:#555;text-align:center}
+section{display:none}
+section.on{display:block}
+.wrap{max-width:1440px;margin:0 auto;background:#fff}
+section img{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<nav class="switch">
+<a href="#kaisha" data-t="kaisha">会社概要</a>
+<a href="#ryokinA" data-t="ryokinA">商品と料金 写真案1</a>
+<a href="#ryokinB" data-t="ryokinB">商品と料金 写真案2</a>
+<a href="#hinshitsu" data-t="hinshitsu">施工品質と保証</a>
+<a href="#jirei" data-t="jirei">施工事例 一覧</a>
+<a href="#shousai" data-t="shousai">施工事例 詳細</a>
+</nav>
+<p class="note">パソコン版のデザインです。スマホ版はこのあと作ります。</p>
+<section id="kaisha"><div class="wrap">
+<img src="img/kaisha_01.jpg" alt="会社概要 1">
+<img src="img/kaisha_02.jpg" alt="会社概要 2">
+<img src="img/kaisha_03.jpg" alt="会社概要 3" loading="lazy">
+<img src="img/kaisha_04.jpg" alt="会社概要 4" loading="lazy">
+</div></section>
+<section id="ryokinA"><div class="wrap">
+<img src="img/ryokinA_01.jpg" alt="商品と料金 写真案1 1">
+<img src="img/ryokinA_02.jpg" alt="商品と料金 写真案1 2">
+<img src="img/ryokinA_03.jpg" alt="商品と料金 写真案1 3" loading="lazy">
+<img src="img/ryokinA_04.jpg" alt="商品と料金 写真案1 4" loading="lazy">
+<img src="img/ryokinA_05.jpg" alt="商品と料金 写真案1 5" loading="lazy">
+</div></section>
+<section id="ryokinB"><div class="wrap">
+<img src="img/ryokinB_01.jpg" alt="商品と料金 写真案2 1">
+<img src="img/ryokinB_02.jpg" alt="商品と料金 写真案2 2">
+<img src="img/ryokinB_03.jpg" alt="商品と料金 写真案2 3" loading="lazy">
+<img src="img/ryokinB_04.jpg" alt="商品と料金 写真案2 4" loading="lazy">
+<img src="img/ryokinB_05.jpg" alt="商品と料金 写真案2 5" loading="lazy">
+</div></section>
+<section id="hinshitsu"><div class="wrap">
+<img src="img/hinshitsu_01.jpg" alt="施工品質と保証 1">
+<img src="img/hinshitsu_02.jpg" alt="施工品質と保証 2">
+<img src="img/hinshitsu_03.jpg" alt="施工品質と保証 3" loading="lazy">
+<img src="img/hinshitsu_04.jpg" alt="施工品質と保証 4" loading="lazy">
+<img src="img/hinshitsu_05.jpg" alt="施工品質と保証 5" loading="lazy">
+</div></section>
+<section id="jirei"><div class="wrap">
+<img src="img/jirei_01.jpg" alt="施工事例 一覧 1">
+<img src="img/jirei_02.jpg" alt="施工事例 一覧 2">
+</div></section>
+<section id="shousai"><div class="wrap">
+<img src="img/shousai_01.jpg" alt="施工事例 詳細 1">
+<img src="img/shousai_02.jpg" alt="施工事例 詳細 2">
+<img src="img/shousai_03.jpg" alt="施工事例 詳細 3" loading="lazy">
+<img src="img/shousai_04.jpg" alt="施工事例 詳細 4" loading="lazy">
+</div></section>
+<script>
+(function(){
+  function show(t){
+    document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===t)});
+    document.querySelectorAll('.switch a').forEach(function(a){a.classList.toggle('on',a.dataset.t===t)});
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.switch a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'','#'+a.dataset.t);show(a.dataset.t)})});
+  var h=location.hash.replace('#','');show(document.getElementById(h)?h:'kaisha');
+})();
+</script>
+</body>
+</html>
